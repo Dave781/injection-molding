@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+.cache/
+*.sqlite*
+*.db
+*.pdf
+*.doc
+*.docx
+*.mp4
+*.txt
+.env*
+.local/
+
+*-workspace/
+**/references/library.json

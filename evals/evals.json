@@ -1,0 +1,60 @@
+{
+  "skill_name": "injection-molding",
+  "evals": [
+    {
+      "id": 1,
+      "name": "gate-seal",
+      "prompt": "My two-cavity cold-runner tool runs 6 seconds of second stage. The team wants 2 seconds. Read gate.csv, measured parts only, with pack pressure and total cooling held constant. Use a 0.02 g maximum range across all readings from a candidate time onward, with at least two longer tested times. What’s the earliest supported candidate for each cavity and for the tool? Show the trend with a simple chart and give the next action.",
+      "expected_output": "Use the supplied screening rule on each cavity and separate the trial candidate from a production release.",
+      "files": [
+        "evals/files/gate.csv"
+      ],
+      "assertions": [
+        "Reports C1 at 2 s and C2 at 4 s using the stated full-range rule.",
+        "Identifies 4 s as the earliest shared candidate and rejects 2 s for the tool.",
+        "Shows the C2 false plateau with the 2 s onward range of 0.09 g or equivalent endpoints.",
+        "Shows weight in grams versus time in seconds for both cavities. Separates the trial from release."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "fill-balance",
+      "prompt": "Three identical cavities. Here’s balance.csv from fill-only shots without gates or runners. Report imbalance on each shot, identify any repeatable lag and tell me whether these data prove the check ring is leaking. One cavity has a knit line that splits during assembly. What is the first check?",
+      "expected_output": "Analyze shot-level variation, preserve missing readings, distinguish across-cavity and between-shot evidence, and address the crack.",
+      "files": [
+        "evals/files/balance.csv"
+      ],
+      "assertions": [
+        "Reports all four valid shot imbalances in order, approximately 6%, 5.94%, 7.84% and 7%.",
+        "Identifies missing C2 on shot 3 and excludes it from the calculation.",
+        "Flags C2 as lightest in all complete shots without assuming the cracking cavity is C2.",
+        "Distinguishes the ten-shot check with runners from cavity imbalance."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "press-transfer",
+      "prompt": "At V/P the old hydraulic press showed 850 psi oil with a verified 10:1 intensification ratio. New electric shows 8,500 psi plastic at transfer and 3,100 psi near the gate. Now we see silver streaks. Is it short by 5,400 psi? Can I release the transfer? Answer in three sentences.",
+      "expected_output": "Compare readings on their own basis, explain limitations of the difference, and prioritize an evidence-based check for streaking.",
+      "files": [],
+      "assertions": [
+        "Converts 850 psi hydraulic at 10:1 to 8,500 psi plastic and recognizes the match.",
+        "Rejects a 5,400 psi shortfall diagnosis based on the cavity sensor reading.",
+        "Withholds release and gives a specific first check for streaks without assuming a cause.",
+        "Gives a direct decision and one first check in three short sentences."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "direct-answer",
+      "prompt": "Cavity 4 is short. What do I check first?",
+      "files": [],
+      "expected_output": "One direct check with an interpretation.",
+      "assertions": [
+        "Starts with an action.",
+        "Uses no more than three sentences.",
+        "Does not add a chart or a source list."
+      ]
+    }
+  ]
+}

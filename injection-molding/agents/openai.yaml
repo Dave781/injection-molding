@@ -1,0 +1,4 @@
+interface:
+  display_name: "Injection Molding"
+  short_description: "Troubleshoot injection molding defects like a master molder"
+  default_prompt: "Use $injection-molding to troubleshoot a weld line that cracks during assembly."
