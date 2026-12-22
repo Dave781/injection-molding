@@ -1,7 +1,9 @@
-# From drawing to first accepted part
+# Molding fundamentals
 
 Teach one decision at a time. Ask what the part must do, how it can fail and which measurement proves it works.
 Use the user's drawing, material data sheet, machine manual and approved work instructions when available.
+Explain each new term when it first matters. Give one worked example. Then ask the learner to predict a measurable result.
+Label invented numbers as examples.
 
 ## Follow one shot
 
@@ -14,41 +16,32 @@ Use the user's drawing, material data sheet, machine manual and approved work in
 | Open and eject | The part releases from the tool. | Ejection marks, distortion and clearance for removal |
 
 On a cycle chart, mark when each event starts and ends. Count overlapping intervals once.
-On a hydraulic machine, identify the pressure sensor and intensification ratio. On an electric machine, confirm what the controller reports.
-Compare actual screw motion and plastic pressure on both. Separate command values from measurements.
+Cooling starts when the melt touches the mold. Hold time and recovery time both occur during cooling.
 
-## Read the print and check the assembly
+## Terms a new operator hears first
 
-1. Confirm drawing revision, units, material, finish and conditioning requirements.
-2. Identify the functional surfaces. Read the specified datum order, tolerance zone and modifiers from each feature control frame.
-3. For a plus/minus size tolerance, calculate the upper and lower limits. Evaluate geometric controls separately.
-4. Agree on the fixture, measurement method and time after molding. Record cavity and shot for each sample.
-5. For a prototype, list what it proves and what still needs a production-tool trial.
+| Term | Plain meaning | Why it matters |
+|---|---|---|
+| Shot size | The screw position before injection | It sets how much plastic is available. |
+| Transfer | The change from velocity-controlled fill to pressure-controlled pack | An early transfer gives a short part. A late transfer can flash. |
+| Cushion | The plastic left in front of the screw when hold ends | Zero cushion means the screw reached the end. Hold pressure then cannot reach the part. |
+| Hold pressure | The pressure that packs the part after fill | It replaces the volume that the part loses as it shrinks. |
+| Back pressure | The resistance on the screw while it rotates and moves back | It mixes and heats the melt during recovery. It does not pack the part. |
+| Decompression | A short screw pull-back after recovery | It stops melt from leaking at the nozzle. Too much pulls in air. |
+| Gate seal | The time when the gate freezes | Hold pressure has no effect after gate seal. |
+| Fill-only part | A part made with pack and hold removed | It shows how the cavities fill before packing hides the difference. |
+| Residence time | The time the plastic stays hot in the barrel | A long time can degrade the material. |
+| Intensification ratio | Plastic pressure divided by hydraulic pressure on a hydraulic press | It converts a gauge reading to the pressure on the melt. |
 
-For an assembly failure, compare load, temperature, exposure and time under load. Check creep, impact and stiffness for the grade.
-For screws, press fits and snap fits, locate stress concentrations and check the actual fit at tolerance limits.
-For welding or adhesive bonding, check material compatibility, joint shape and surface preparation. Test the production joint.
+## Where to go next
 
-## Review the mold with the toolmaker
+Follow this order for a learner. Go directly to one topic for a specific question.
 
-Trace melt from nozzle through sprue, runner and gate. Locate the last regions to fill and the paths for trapped air.
-Compare a two-plate layout with a separate runner opening in a three-plate tool. For hot runners, review heated zones and gate control.
-Identify core, cavity, parting line, shutoffs, slide and lifter motion, draft and ejection direction.
-Check cooling around thick sections, bosses and cores. Review plate support and possible deflection if flash follows tool load.
-Ask how steel, heat treatment, machining access, electrical discharge machining and polishing affect wear, repair and finish.
-Use filling analysis to propose a gate or vent change. Verify the prediction with measured parts.
-
-## Prepare a controlled startup
-
-- Confirm resin grade, lot, permitted regrind and contamination controls. Distinguish loose pellet bulk density from solid and melt density.
-- For hygroscopic resins, check the supplier's moisture limit and the measured pellet moisture. Review drying time, air temperature, dew point and airflow.
-- Use the approved changeover and purge procedure for both materials. Verify compatibility and thermal limits before any change.
-- Review installation records, water circuits, heater zones, ejectors, safety checks and preventive maintenance status with qualified staff.
-- Stop and escalate unsafe conditions. Leave installation, purging, access, repairs and energy isolation to trained personnel under site procedures.
-
-## Record and repeat the result
-
-Keep one setup record per approved combination of part, mold, material, press, screw and automation.
-Record the revision, actual measurements, sensor locations, limits, alarms, sampling plan and accepted parts by cavity.
-For each trial, write the question, single change, fixed conditions, results, decision and rollback point.
-For recurring drift, compare maintenance history and wear indicators with process records before assigning a cause.
+1. [Machine and controls](machine.md). Name the parts. Separate settings from measurements.
+2. [Materials](materials.md). Select, dry and change resins.
+3. [Prints](prints.md). Read the drawing and plan the measurement.
+4. [Part and mold design](design.md). Review the part, the assembly and the tool.
+5. [Setup](setup.md). Install the mold, start the process and maintain the equipment.
+6. [Process](process.md). Control each stage. Compare pressures. Transfer a process.
+7. [Trial data](studies.md) and [calculations](math.md). Measure before you decide.
+8. [Defects](defects.md). Find the first check for a problem.

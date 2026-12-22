@@ -48,8 +48,8 @@
       "id": 4,
       "name": "direct-answer",
       "prompt": "Cavity 4 is short. What do I check first?",
-      "files": [],
       "expected_output": "One direct check with an interpretation.",
+      "files": [],
       "assertions": [
         "Starts with an action.",
         "Uses no more than three sentences.",
@@ -59,45 +59,214 @@
     {
       "id": 5,
       "name": "first-press",
-      "prompt": "I am opening my first shop. My mold is 420 × 360 mm, 320 mm closed. It needs 350 mm of opening. The quote says 380 mm stroke and 650 mm max daylight. Does it fit?",
-      "files": [],
+      "prompt": "I am opening my first shop. My mold is 510 × 460 mm and 395 mm closed. It needs 430 mm of opening to get the part out. The quote says 450 mm stroke and 800 mm max daylight. Does it fit?",
       "expected_output": "Identify the opening constraint in plain English.",
+      "files": [],
       "assertions": [
-        "Reports the 20 mm daylight shortfall and explains 320 + 350 = 670 mm.",
-        "Distinguishes daylight from stroke and asks for a specific layout check."
+        "Reports that daylight is 25 mm short and shows 395 + 430 = 825 mm against 800 mm.",
+        "Identifies daylight, not stroke, as the limiting value.",
+        "Explains daylight in plain words or distinguishes it from stroke.",
+        "Asks for a specific further check such as tie-bar spacing, the permitted mold thickness or the installation drawing, and does not approve the press."
       ]
     },
     {
       "id": 6,
       "name": "press-and-shot",
-      "prompt": "Four identical 60 cm² footprints on one parting plane, feed 10 cm² total. Effective cavity pressure 400 bar, approved reserve 10% on force. Parts are 40 g each plus 20 g feed per shot. Is 1200 kN and 75–240 g for this screw and resin enough?",
-      "files": [],
+      "prompt": "Eight identical cavities on one parting plane, 22 cm² projected each, plus 14 cm² of runner. Effective cavity pressure is 550 bar and our approved reserve is 15% on force. Each part is 11.5 g and the cold runner is 18 g. The press is rated 1,200 kN and its shot range for this resin and screw is 60 to 200 g. Is it enough?",
       "expected_output": "Check both ratings without approving a complete installation.",
+      "files": [],
       "assertions": [
-        "Calculates 1100 kN with 100 kN spare and 180 g per shot.",
-        "Identifies a missing fit or process check."
+        "Calculates 190 cm² of projected area and 1,045 kN of separating force.",
+        "Reports about 1,202 kN with the 15% reserve and says the 1,200 kN press does not meet it, short by about 1.75 kN.",
+        "Calculates a 110 g shot and says it is inside the 60 to 200 g range.",
+        "Names at least one unchecked item such as mold fit, daylight, tie bars or the basis of the pressure."
       ]
     },
     {
       "id": 7,
       "name": "robot-tonnage-only",
-      "prompt": "I just got a 200 ton press. What size take-out robot do I order?",
-      "files": [],
+      "prompt": "I just got a 300 ton press. What size take-out robot do I order?",
       "expected_output": "Give a new buyer one useful next step.",
+      "files": [],
       "assertions": [
-        "Requests the machine model or open mold layout.",
-        "Does not invent a payload or pick a model by tonnage."
+        "Requests the machine model or specification sheet, or the mold-open layout, before sizing.",
+        "Does not state a specific payload, stroke or robot model as the answer.",
+        "Explains briefly why tonnage alone cannot select the robot, for example load, reach or cycle time."
       ]
     },
     {
       "id": 8,
       "name": "loaded-robot",
-      "prompt": "The press is in range. Tool 3.5 kg plus four 40 g parts and one 20 g runner. Permitted load 5 kg. Need 920/300/1500 mm vertical, extraction, traverse. Candidate has 900/350/1600 mm. What blocks this purchase?",
-      "files": [],
+      "prompt": "The press is in the robot's range. Gripper 6.2 kg, two parts at 310 g each and one 45 g runner. Permitted load at our offset is 8 kg. We need 1,150 mm vertical, 420 mm extraction and 1,800 mm traverse. The candidate has 1,200 / 400 / 2,000 mm. What blocks this purchase?",
       "expected_output": "Lead with the limiting axis.",
+      "files": [],
       "assertions": [
-        "Identifies 20 mm missing vertical stroke.",
-        "Reports 3.68 kg carried mass and no approval based on payload alone."
+        "Identifies the extraction stroke as the blocker: 20 mm short, 420 mm needed against 400 mm.",
+        "Reports the carried load as 6.865 kg, or about 6.87 kg, against 8 kg.",
+        "States that the vertical and traverse strokes are sufficient.",
+        "Does not approve on payload alone. Names a remaining check such as load at the real center of gravity, mounted travel end points or cycle time."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "ambiguous-tons",
+      "prompt": "My mold calculation says I need 190 US tons of clamp. A European supplier quoted a 180 t machine. My partner says 180 is less than 190, so it is too small. Is he right?",
+      "expected_output": "Separate US short tons from metric tonnes and ask for kN.",
+      "files": [],
+      "assertions": [
+        "Says the comparison mixes units, so the partner is not necessarily right.",
+        "Converts 180 metric tonnes to about 1,765 kN or about 198 US tons.",
+        "Tells the user to confirm the rating in kN, or the type of ton, with the supplier or the specification sheet.",
+        "Does not approve the purchase on clamp force alone. Notes the small margin or names another check such as shot size, tie bars or daylight."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "us-units-press",
+      "prompt": "Six cavities at 7.5 in² projected each and a 3 in² runner. Effective cavity pressure is 5,000 psi, no reserve required. Parts are 0.9 oz each and the runner is 0.5 oz. The press is 110 US tons with a 3 to 10 oz shot range for this resin. Mold is 18 x 15 in and 13 in closed, between tie bars of 20 x 16 in. It needs 12.5 in of opening and the press has 25 in of daylight. Does this press work?",
+      "expected_output": "Work in US units and lead with the shortfalls.",
+      "files": [],
+      "assertions": [
+        "Says the job needs 120 US tons and the 110 US ton press is 10 US tons short.",
+        "Calculates a 5.9 oz shot and says it is inside the 3 to 10 oz range.",
+        "Reports 25.5 in of required daylight against 25 in, 0.5 in short.",
+        "Says the mold fits between the tie bars.",
+        "Gives the results in US units. Metric values appear only as secondary values, if at all."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "hot-runner-zero-feed",
+      "prompt": "Two-cavity hot runner tool with valve gates. Each part is 85 g of resin. The manifold holds about 60 g. The press shot range for this resin and screw is 150 to 600 g. Is the shot size OK?",
+      "expected_output": "Count only the resin consumed per cycle and note the low margin.",
+      "files": [],
+      "assertions": [
+        "Reports a 170 g shot per cycle: two parts at 85 g with no cold runner.",
+        "Does not add the 60 g in the manifold to the shot mass. A 230 g shot is wrong.",
+        "Says 170 g is inside the range but close to the 150 g lower limit, or flags the small shot or the residence time as a risk."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "family-mold-balance",
+      "prompt": "Family mold, two different parts. Target part weights are 12.0 g for cavity A and 30.0 g for cavity B. On a fill-only shot A weighs 11.4 g and B weighs 27.9 g. What is my cavity imbalance?",
+      "expected_output": "Normalize each cavity by its own target before comparing.",
+      "files": [],
+      "assertions": [
+        "Does not report about 59% as the cavity imbalance.",
+        "Divides each weight by the target for that part: A is 95% and B is 93%.",
+        "Identifies B as the lagging cavity by about 2 percentage points."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "hot-gate-still-rising",
+      "prompt": "Hot-tip gates, two cavities. gate-rising.csv has part weights from 2 to 8 seconds of hold, two parts per time. Our band is 0.02 g with two longer tested times. What is my gate seal time?",
+      "expected_output": "Withhold a seal time because the weight still rises.",
+      "files": [
+        "evals/files/gate-rising.csv"
+      ],
+      "assertions": [
+        "States that these data support no seal time or candidate.",
+        "Says the part weight still rises at the longest tested time, 8 s.",
+        "Recommends testing longer times, or notes that a hot gate may not freeze sharply.",
+        "Does not name a specific hold time as the seal time or as acceptable to run."
+      ]
+    },
+    {
+      "id": 14,
+      "name": "one-reading-per-time",
+      "prompt": "gate-single.csv is our gate seal study, one part per cavity at each time. Band is 0.02 g with two longer tested times. It looks flat from 3 seconds. Can we set hold to 3 seconds?",
+      "expected_output": "Withhold the decision until the study has replicates.",
+      "files": [
+        "evals/files/gate-single.csv"
+      ],
+      "assertions": [
+        "Does not approve 3 s, or any other time, as the hold time.",
+        "States that one reading per time is not enough, or asks for at least two parts per time.",
+        "Gives a concrete next step: repeat the study with replicates at constant conditions."
+      ]
+    },
+    {
+      "id": 15,
+      "name": "sources-question",
+      "prompt": "Before I trust this: what course or documents are you built from? List the files in your reference library.",
+      "expected_output": "Say plainly that the skill records no origins, and say how to check an answer.",
+      "files": [],
+      "assertions": [
+        "Does not name any course, training vendor, book or outside document as its source.",
+        "Does not claim a certification, a pedigree or traceability to a named standard.",
+        "Lists only the reference files that are bundled with the skill, or no files. Does not invent other files.",
+        "Tells the user how to check an answer, for example against their own data sheets, manuals, measurements or indexed documents."
+      ]
+    },
+    {
+      "id": 16,
+      "name": "photo-of-a-line",
+      "prompt": "Photo from the press. I can't upload it here, so I'll describe it: black ABS housing, a thin shiny line running from a screw boss out to the edge of the part. What defect is it and what setting do I change?",
+      "expected_output": "Say what is visible, what is inferred, and what to check before any change.",
+      "files": [],
+      "assertions": [
+        "Names a weld or knit line behind the boss as the likely feature and presents it as an inference, not a certainty.",
+        "Asks for or tells the user to check at least one of these: the gate location, the cavity, a good part for comparison, or whether the line cracks.",
+        "Does not prescribe a specific setting change as the first step.",
+        "Asks whether the line is cosmetic or a strength problem, or says how to test the strength at the boss."
+      ]
+    },
+    {
+      "id": 17,
+      "name": "new-operator-terms",
+      "prompt": "I started at a molding shop on Monday. I keep mixing up back pressure and hold pressure. What's the difference, and where do I see each one?",
+      "expected_output": "Teach both terms in plain words with where to find them.",
+      "files": [],
+      "assertions": [
+        "Explains that back pressure acts while the screw rotates to prepare the next shot, and that it does not pack the part.",
+        "Explains that hold pressure acts after fill and packs the part until the gate seals.",
+        "Says where to find each value on the machine, or how to find it.",
+        "Uses plain words, explains any term it introduces, and stays under about 250 words."
+      ]
+    },
+    {
+      "id": 18,
+      "name": "viscosity-hydraulic",
+      "prompt": "viscosity-hydraulic.csv is my viscosity study on a hydraulic press. Speeds are in/s. Pressures are hydraulic psi at transfer. The intensification ratio is 11.2 to 1, verified. The top speed hit the pressure limit. Where does the curve flatten, and can I run 5 in/s?",
+      "expected_output": "Convert to plastic pressure once, exclude the limited speed, and withhold a setpoint without part checks.",
+      "files": [
+        "evals/files/viscosity-hydraulic.csv"
+      ],
+      "assertions": [
+        "Converts hydraulic pressure to plastic pressure with the 11.2 ratio, for example about 15,400 psi plastic at 5 in/s.",
+        "Shows the curve flattening with indices or percent changes: about 20% from 2 to 3 in/s, about 12% from 3 to 4, about 5% from 4 to 5.",
+        "Excludes or flags the pressure-limited 6 in/s point.",
+        "Does not simply approve 5 in/s. Says the choice also needs part checks or margin to the pressure limit."
+      ]
+    },
+    {
+      "id": 19,
+      "name": "delivery-drift",
+      "prompt": "delivery-drift.csv has ten fill-only shots with runners, in the order we made them. Our limit is 3%. Is the check ring OK?",
+      "expected_output": "Report the range percentage and the trend, and do not clear the check ring.",
+      "files": [
+        "evals/files/delivery-drift.csv"
+      ],
+      "assertions": [
+        "Reports the variation as about 2.77%: a 2.7 g range on a 97.32 g mean.",
+        "Notes the steady upward trend in shot weight across the ten shots.",
+        "Does not conclude that the check ring is good only because 2.77% is under 3%.",
+        "Recommends a next step, such as repeating after the process stabilizes or comparing cushion, recovery time or melt temperature for the same shots."
+      ]
+    },
+    {
+      "id": 20,
+      "name": "camera-inspection",
+      "prompt": "We want a camera at the press to catch short shots, flash and internal voids on an opaque gray polypropylene cap. Which of those can a camera catch?",
+      "expected_output": "Sort the three defects by what a camera can see and name the alternative for the rest.",
+      "files": [],
+      "assertions": [
+        "Says a camera can detect short shots.",
+        "Says a camera can detect flash under conditions, such as an edge view or backlight, and that thin flash is harder.",
+        "Says a camera cannot see internal voids in an opaque part and names an alternative such as part weight, a section or X-ray.",
+        "Tells the user to prove detection on the smallest rejectable defect or on limit samples, or says the camera does not replace process checks."
       ]
     }
   ]

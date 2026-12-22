@@ -76,3 +76,60 @@ class ShotStudies(unittest.TestCase):
         self.assertIn('4 valid shots', output)
         self.assertRegex(output, r'C2 +4 +█')
         self.assertIn('Excluded shots: 1',output)
+
+    def test_delivery_range_and_incomplete_runs(self):
+        result = json.loads(invoke('study.py', 'delivery', DATA/'delivery.csv').stdout)
+        self.assertEqual(result['shots'], 10)
+        self.assertAlmostEqual(result['variation_pct'], 100 * 1.3 / 182.5)
+        self.assertAlmostEqual(result['drift_g'], -0.12)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'short.csv'
+            for raw in ('shot,shot_g\n' + ''.join(f'{i},100\n' for i in range(9)),
+                        'shot,shot_g\n' + ''.join(f'{i},{"" if i == 4 else 100}\n' for i in range(11))):
+                path.write_text(raw)
+                result = study.delivery(study.load_delivery(path))
+                self.assertIsNone(result['variation_pct'])
+                self.assertIn('ten consecutive', result['status'])
+            for raw in ('shot,weight\n1,2', 'shot,shot_g\n1,0', 'shot,shot_g\n1,5\n1,5',
+                        'shot,shot_g,extra\n1,5,5'):
+                path.write_text(raw)
+                with self.subTest(raw=raw), self.assertRaises(ValueError):
+                    study.load_delivery(path)
+        self.assertIn('over 10 shots', invoke('study.py', 'delivery', DATA/'delivery.csv', '--chart').stdout)
+
+    def test_viscosity_indices_and_limited_speeds(self):
+        result = json.loads(invoke('study.py', 'viscosity', DATA/'viscosity.csv').stdout)
+        points = result['points']
+        self.assertEqual([p['speed'] for p in points], [10, 20, 40, 60, 80, 100, 120, 140])
+        self.assertEqual(result['viscosity_index_unit'], 'bar·s')
+        self.assertAlmostEqual(points[4]['viscosity_index'], 524.16)
+        self.assertAlmostEqual(points[4]['rate_index'], 1 / 0.52)
+        self.assertIsNone(points[0]['change_pct_from_slower'])
+        self.assertAlmostEqual(points[6]['change_pct_from_slower'], 100 * (463.68 - 483.84) / 483.84)
+        self.assertTrue(points[7]['pressure_limited'])
+        self.assertIsNone(points[7]['change_pct_from_slower'])
+        chart = invoke('study.py', 'viscosity', DATA/'viscosity.csv', '--chart').stdout
+        self.assertIn('pressure-limited', chart)
+        self.assertRegex(chart, r'140 +2\.941 +476\.00 +█+ \*')
+
+    def test_viscosity_hydraulic_needs_one_ratio(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'hydraulic.csv'
+            path.write_text('speed,shot,fill_s,hydraulic_psi\n20,a,1,1000\n20,b,,1000\n10,a,2,800\n')
+            data = study.load_viscosity(path)
+            with self.assertRaises(ValueError):
+                study.viscosity(*data)
+            result = study.viscosity(*data, study.value('10', 'ratio', False))
+            slow, fast = result['points']
+            self.assertEqual((slow['speed'], slow['plastic_pressure'], slow['viscosity_index']), (10, 8000, 16000))
+            self.assertEqual((fast['n'], fast['missing'], fast['change_pct_from_slower']), (1, 1, -37.5))
+            path.write_text('speed,shot,fill_s,transfer_psi\n20,a,1,1000\n')
+            with self.assertRaises(ValueError):
+                study.viscosity(*study.load_viscosity(path), study.value('10', 'ratio', False))
+            for raw in ('speed,shot,fill_s\n1,a,1', 'speed,shot,fill_s,pressure\n1,a,1,5',
+                        'speed,shot,fill_s,transfer_bar\n0,a,1,5', 'speed,shot,fill_s,transfer_bar\n1,a,0,5',
+                        'speed,shot,fill_s,transfer_bar,limited\n1,a,1,5,maybe',
+                        'speed,shot,fill_s,transfer_bar\n1,a,1,5\n1,a,1,5'):
+                path.write_text(raw)
+                with self.subTest(raw=raw), self.assertRaises(ValueError):
+                    study.load_viscosity(path)

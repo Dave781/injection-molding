@@ -58,6 +58,8 @@ python3 scripts/sizing.py robot --press-kn 1200 --press-range-kn 800 1800 \
 The 3.68 kg load fits the stated 5 kg allowance. Check the mounted endpoints before accepting a longer arm.
 
 Use `--travel-mm 920 300 1500` instead of the points if required spans are already known.
+For US input, use `--tool-lb`, `--extra-lb`, `--rated-lb`, `--part-oz`, `--runner-oz`, `--point-in`, `--travel-in` and `--stroke-in`.
+For the press rating, use `--press-kn`, `--press-uston` or `--press-tonne`. Each line then shows US units first.
 Use `--extra-kg` for other carried mass. Set `--runner-g 0` if the robot leaves the runner behind.
 
 See [Yushin's selection guide](https://www.yushinamerica.com/feeds/blog/molding-machine-robot), [tool integration guidance](https://www.universal-robots.com/developer/integrating-end-of-arm-tools/) and [OSHA's molding cell safety overview](https://www.osha.gov/etools/machine-guarding/plastics-machinery/horizontal-injection-molding-machines/safety-tour-view-1).

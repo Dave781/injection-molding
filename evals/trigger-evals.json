@@ -1,0 +1,98 @@
+[
+  {
+    "query": "we're getting silver streaks on the PC lens covers since monday. dryer says 250F and the dew point looks fine. where do i start",
+    "should_trigger": true
+  },
+  {
+    "query": "Need to pick a press for a new 8-cavity closure mold in PP. I have quotes for a 180 t and a 250 t machine. What should I compare besides tonnage?",
+    "should_trigger": true
+  },
+  {
+    "query": "can you look at gate_study_tool4471.csv and tell me where the weight stops climbing? 2 cavities, hold times from 1 to 8 s",
+    "should_trigger": true
+  },
+  {
+    "query": "my boss wants me to learn what 'decoupled II' means before friday. can you explain it like i'm new",
+    "should_trigger": true
+  },
+  {
+    "query": "We're moving mold 3312 from the 300 ton hydraulic press to the new all-electric one. Peak pressures don't match the old setup sheet, which was in hydraulic psi.",
+    "should_trigger": true
+  },
+  {
+    "query": "which robot do I need to unload a 2-cavity bracket tool? parts are 1.4 lb each and it has to reach a conveyor on the non-operator side",
+    "should_trigger": true
+  },
+  {
+    "query": "the knit line behind the clip tower keeps cracking when assembly snaps the cover on, only cav 3",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the difference between cushion and shot size? just started as a process tech",
+    "should_trigger": true
+  },
+  {
+    "query": "how long does nylon 66 sit in the dryer if our hopper holds 200 lb and we run a 14 oz shot every 32 seconds",
+    "should_trigger": true
+  },
+  {
+    "query": "flash on the parting line of cavity 6 only, started after the PM. clamp is already at max",
+    "should_trigger": true
+  },
+  {
+    "query": "On this drawing the hole is 6.0 +0.1/0 with position 0.2 at MMC to A, B, C. What do I actually measure on the molded part, and when?",
+    "should_trigger": true
+  },
+  {
+    "query": "ran a viscosity curve on the new tool, fill times and peak pressures are in rheology.csv. which speed is on the flat part?",
+    "should_trigger": true
+  },
+  {
+    "query": "our aluminum die casting line has porosity in the housings near the gate. how do I tune the shot profile?",
+    "should_trigger": false
+  },
+  {
+    "query": "I need to design a blow mold for a 500 ml HDPE bottle. Any parison programming tips?",
+    "should_trigger": false
+  },
+  {
+    "query": "3D printing a snap-fit enclosure in PETG and the layer lines keep cracking at the clip",
+    "should_trigger": false
+  },
+  {
+    "query": "write a python script that reads a csv of part weights and plots a control chart with UCL and LCL",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the best model for detecting scratches on painted metal panels with a camera?",
+    "should_trigger": false
+  },
+  {
+    "query": "draft an email to our molder asking for a quote on 50k units of the housing, due friday",
+    "should_trigger": false
+  },
+  {
+    "query": "thermoforming: we get webbing in the corners of a 0.060 HIPS tray. what causes it?",
+    "should_trigger": false
+  },
+  {
+    "query": "extrusion line: melt fracture on LDPE film when we raise the screw speed",
+    "should_trigger": false
+  },
+  {
+    "query": "my injection site is swollen after the shot yesterday, is that normal?",
+    "should_trigger": false
+  },
+  {
+    "query": "compare the revenue and market share of the big injection molding machine makers for an investor memo",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize this thread about the camera install schedule on the molding line and list the action items",
+    "should_trigger": false
+  },
+  {
+    "query": "there's a SQL injection in the login page of our molding MES. how do I patch it?",
+    "should_trigger": false
+  }
+]

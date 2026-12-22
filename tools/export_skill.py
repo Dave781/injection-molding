@@ -17,7 +17,9 @@ with tempfile.TemporaryDirectory() as tmp:
                      'references/robot-sizing.md', 'references/fundamentals.md',
                      'scripts/molding_math.py', 'scripts/study.py', 'references/defects.md',
                      'references/design.md', 'references/math.md', 'references/process.md',
-                     'references/sources.md', 'references/studies.md'):
+                     'references/sources.md', 'references/studies.md', 'references/machine.md',
+                     'references/materials.md', 'references/setup.md', 'references/prints.md',
+                     'references/vision-inspection.md'):
         source = skill / relative
         if source.is_symlink() or not source.resolve().is_relative_to(skill):
             sys.exit('Package files must be inside the skill directory.')
