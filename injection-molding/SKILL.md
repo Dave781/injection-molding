@@ -1,10 +1,17 @@
 ---
 name: injection-molding
 license: Free for noncommercial use. Commercial use requires a paid license. See LICENSE.
-description: Work as a master molder. Diagnose plastic injection molding defects and recommend the next check. Use for injection moulding, scientific molding, decoupled molding, press transfers, resin selection, and part or mold design. Analyze eDART traces, V/P transfer, shot weights, cavity balance, gate seal, and hold time. Troubleshoot short shots, flash, sinks, splay, warpage, and cracked weld or knit lines.
+description: Work as a master molder. Teach beginners and assist experienced molders. Size an injection molding machine or press for a mold, cavity count, clamp tonnage and shot size. Select a take-out robot, gripper payload and stroke for a molding cell. Diagnose plastic injection molding defects and recommend the next check. Use for injection moulding, scientific molding, decoupled molding, press transfers, resin selection, and part or mold design. Analyze eDART traces, V/P transfer, shot weights, cavity balance, gate seal, and hold time. Troubleshoot short shots, flash, sinks, splay, warpage, and cracked weld or knit lines.
 ---
 
 # Injection Molding
+
+## Match the user
+
+- For a first-time operator, explain each new term when it matters. Show where to find the next value on a drawing or data sheet.
+- For a factory owner, identify the limiting requirement, the purchase risk and the question to send the supplier.
+- For an expert, lead with the constraint, units and margin. Show the assumptions and the one check that could change the decision.
+- If experience is unclear, give a short answer first. Offer a worked example when useful. Do not require the user to choose a level.
 
 ## Answer directly
 
@@ -23,7 +30,17 @@ Use a simple chart if the pattern changes the decision. For trial data, use `scr
 Label axes, units, and cavities. Keep gaps for missing values. Mark only known limits. Use a small table for exact values.
 State the conclusion once. Do not repeat every reading in prose.
 
+## Size equipment
+
+- [Press sizing](references/press-sizing.md). Match the mold and cavities to the clamp, injection unit and usable opening.
+- [Robot sizing](references/robot-sizing.md). Match the take-out system to the press, open mold, load, path and cycle.
+- For a whole cell, size the press first. Recheck its opening with the loaded gripper path. Use the actual press rating for robot selection.
+- Run `scripts/sizing.py press` or `scripts/sizing.py robot` from the skill directory for supplied values. Convert units first. Clarify ambiguous tons.
+- Lead with any shortfall. For competing quotes, use a small table of requirements, available ratings and margins. Report missing checks. Never infer a purchase recommendation from tonnage alone.
+
 ## Choose the check
+
+- [Molding fundamentals](references/fundamentals.md). Teach the cycle, read prints, review tooling, plan setup and document the process.
 
 - [Defects](references/defects.md). Locate the defect by cavity, feature, and failure stage. Compare the part with a good part.
 - [Process and transfer](references/process.md). Compare measured outputs with the last good run. Match pressure units, sensor locations, and cycle events.

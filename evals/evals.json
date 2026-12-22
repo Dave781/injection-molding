@@ -55,6 +55,50 @@
         "Uses no more than three sentences.",
         "Does not add a chart or a source list."
       ]
+    },
+    {
+      "id": 5,
+      "name": "first-press",
+      "prompt": "I am opening my first shop. My mold is 420 × 360 mm, 320 mm closed. It needs 350 mm of opening. The quote says 380 mm stroke and 650 mm max daylight. Does it fit?",
+      "files": [],
+      "expected_output": "Identify the opening constraint in plain English.",
+      "assertions": [
+        "Reports the 20 mm daylight shortfall and explains 320 + 350 = 670 mm.",
+        "Distinguishes daylight from stroke and asks for a specific layout check."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "press-and-shot",
+      "prompt": "Four identical 60 cm² footprints on one parting plane, feed 10 cm² total. Effective cavity pressure 400 bar, approved reserve 10% on force. Parts are 40 g each plus 20 g feed per shot. Is 1200 kN and 75–240 g for this screw and resin enough?",
+      "files": [],
+      "expected_output": "Check both ratings without approving a complete installation.",
+      "assertions": [
+        "Calculates 1100 kN with 100 kN spare and 180 g per shot.",
+        "Identifies a missing fit or process check."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "robot-tonnage-only",
+      "prompt": "I just got a 200 ton press. What size take-out robot do I order?",
+      "files": [],
+      "expected_output": "Give a new buyer one useful next step.",
+      "assertions": [
+        "Requests the machine model or open mold layout.",
+        "Does not invent a payload or pick a model by tonnage."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "loaded-robot",
+      "prompt": "The press is in range. Tool 3.5 kg plus four 40 g parts and one 20 g runner. Permitted load 5 kg. Need 920/300/1500 mm vertical, extraction, traverse. Candidate has 900/350/1600 mm. What blocks this purchase?",
+      "files": [],
+      "expected_output": "Lead with the limiting axis.",
+      "assertions": [
+        "Identifies 20 mm missing vertical stroke.",
+        "Reports 3.68 kg carried mass and no approval based on payload alone."
+      ]
     }
   ]
 }
