@@ -13,6 +13,8 @@ skill = root / 'injection-molding'
 with tempfile.TemporaryDirectory() as tmp:
     stage = Path(tmp) / skill.name
     for relative in ('LICENSE', 'SKILL.md', 'agents/openai.yaml', 'scripts/library.py',
+                     'scripts/sizing.py', 'references/press-sizing.md',
+                     'references/robot-sizing.md', 'references/fundamentals.md',
                      'scripts/molding_math.py', 'scripts/study.py', 'references/defects.md',
                      'references/design.md', 'references/math.md', 'references/process.md',
                      'references/sources.md', 'references/studies.md'):

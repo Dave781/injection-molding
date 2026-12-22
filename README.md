@@ -1,6 +1,6 @@
 # Injection Molding
 
-Use a master molder’s approach to diagnose part defects and check process changes. The skill recommends the next measurement in Simplified Technical English. It uses simple charts when a trend helps you decide.
+Work alongside a master molder to learn the cycle, choose equipment, troubleshoot a defect or compare production runs. Ask in plain English. The skill gives the next check first and uses a short table or chart when it helps.
 
 [Download injection-molding.skill](https://github.com/Dave781/injection-molding/raw/refs/heads/main/injection-molding.skill) · [Read the skill](injection-molding/SKILL.md)
 
@@ -13,14 +13,83 @@ Get a paid license before using it in business operations, paid consulting, or a
 
 [Request a commercial license](https://github.com/Dave781/injection-molding/issues/new?title=Commercial%20license%20request). Describe the use in general terms. GitHub issues are public. Keep customer details and process data private.
 
-## Ask a question
+## Start with your job
 
 Use `$injection-molding` or ask directly.
 
-- “One cavity flashes after a mold change. What do I check first?”
-- “Plot part weight against hold time. Can I reduce hold time to four seconds?”
-- “The weld line behind a boss cracks during assembly. How do I isolate the cause?”
-- “Compare the pressure traces from these two presses.”
+| If you are… | Try asking |
+|---|---|
+| Learning at the press | “Walk me through one shot. Where does filling end and packing start?” |
+| Opening a factory | “I have a four-cavity mold and two press quotes. Which dimensions should I check first?” |
+| Setting up automation | “Can this robot clear the mold and reach the conveyor before the next shot?” |
+| Running production | “Only cavity 3 flashes. What should I check before changing the clamp force?” |
+| Validating a process | “Compare these eDART traces at transfer. Which measured difference could explain the weight shift?” |
+
+## What you can learn and do
+
+### 1. Understand the machine and the cycle
+
+- [Follow one shot](injection-molding/references/fundamentals.md) from clamp close through filling, packing, holding, cooling, recovery and ejection.
+- Identify the hopper, barrel, screw, check ring, nozzle, platens, clamp and ejectors. Explain how each affects the part.
+- Compare hydraulic and electric machines. Separate controller settings, screw motion, plastic pressure and cavity pressure.
+
+### 2. Select and prepare plastics
+
+- [Compare resin grades](injection-molding/references/design.md) for load, temperature, chemical exposure, stiffness, impact, creep and shrinkage.
+- Distinguish bulk, solid and melt density. Review material lots, regrind, mixing, contamination and changeover risks.
+- Review dryer temperature, time, airflow and dew point. Check pellet moisture against the material specification.
+
+### 3. Read a drawing and design the part
+
+- [Read a print](injection-molding/references/fundamentals.md) for units, datums, tolerances, geometric controls, finish and critical dimensions.
+- Plan prototype tests. Check walls, ribs, bosses, draft, weld lines and stress concentrations.
+- Review screws, press fits, snap fits, welding and adhesive joints. Choose how to verify fit and strength.
+
+### 4. Review the mold and the flow path
+
+- [Compare tooling layouts](injection-molding/references/fundamentals.md) for two-plate, three-plate and hot-runner molds.
+- Trace flow through sprues, runners and gates. Identify likely weld lines, air traps, restrictions and vent locations.
+- Check slides, lifters, shutoffs, ejection, cooling and plate support. Discuss machining, steel, heat treatment, wear and repair with the toolmaker.
+
+### 5. Size the press and take-out robot
+
+- [Size a press](injection-molding/references/press-sizing.md) from cavity count, projected area, effective cavity pressure and shot mass. Check the screw and resin operating range.
+- Compare mold dimensions with tie-bar spacing, platen support, closed thickness, opening stroke and daylight.
+- [Size a robot](injection-molding/references/robot-sizing.md) from the press layout, loaded gripper, pick and drop positions, axis travel and cycle time.
+- Compare candidate limits. Flag shortfalls and unresolved checks before requesting a supplier review.
+
+### 6. Plan setup and maintenance
+
+- [Prepare a startup review](injection-molding/references/fundamentals.md) for the press, mold, utilities, material, changeover and automation.
+- Review purge compatibility, mold protection, maintenance records, wear and recurring drift.
+- Identify checks that require a qualified technician or safety integrator.
+
+### 7. Establish a scientific molding process
+
+- [Separate fill, pack and hold](injection-molding/references/process.md). Compare Decoupled II and III, velocity control, pressure limits and transfer triggers.
+- Check recovery, back pressure, cushion, melt temperature, cooling and ejection conditions.
+- Plan controlled trials with fixed conditions, acceptance limits and a return to the last good setup.
+
+### 8. Calculate and analyze trial results
+
+- [Calculate](injection-molding/references/math.md) clamp force, shrinkage, cavity imbalance, shot variation and relative flow and viscosity indices.
+- [Analyze CSV files](injection-molding/references/studies.md) for cavity balance and gate seal. Identify repeated light cavities, missing readings and false weight plateaus.
+- Plot part weight against hold time. Show which cavity determines the next trial. Compare complete cycle times without double-counting overlapping steps.
+
+### 9. Troubleshoot defects
+
+- [Choose the first diagnostic check](injection-molding/references/defects.md) for short shots, flash, sinks, voids, burns, splay and blisters.
+- Trace flow marks, jetting, gate blush, poor surface detail, color streaks and delamination.
+- Investigate warp, dimensional drift, sticking, ejector marks, crazing and cracks at weld or knit lines.
+- Separate molding, ejection and assembly failures. Verify the fix by cavity against an accepted part.
+
+### 10. Control, document and transfer production
+
+- [Compare pressure traces](injection-molding/references/process.md) by sensor position, arrival time, peak, decay and pressure integral. Check alarms against good and bad parts.
+- Evaluate machine delivery, mold balance and process stability separately. Match measured conditions across presses.
+- Draft a setup record, trial report, sampling plan and handoff checklist. Specify what remains to qualify each cavity.
+
+Equipment estimates support preliminary selection. Confirm the installation, operating limits and safeguards with the manufacturers and a qualified integrator.
 
 ## Local setup
 
@@ -31,7 +100,17 @@ mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD/injection-molding" "$HOME/.agents/skills/injection-molding"
 ```
 
-No library is required. To search your own documents, follow the [optional setup](injection-molding/references/sources.md).
+The skill works without a reference library. Use [optional local search](injection-molding/references/sources.md) to index your own PDFs, Word documents, Markdown and text files. Search for a phrase and review a matching page or section. Store the index outside the repo.
+
+## Try the sizing calculators
+
+Run from the repository root. The first example needs 670 mm of daylight. The second needs 920 mm of vertical travel.
+Both candidates fall short by 20 mm. See the guides above for the complete inputs.
+
+```sh
+python3 injection-molding/scripts/sizing.py press --mold-mm 420 360 320 --open-mm 350 --daylight-mm 650
+python3 injection-molding/scripts/sizing.py robot --tool-kg 3.5 --parts 4 --part-g 40 --runner-g 20 --travel-mm 920 300 1500 --stroke-mm 900 350 1600
+```
 
 ## Analyze trial data
 
