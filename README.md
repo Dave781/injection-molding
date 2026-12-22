@@ -4,6 +4,15 @@ Use a master molder’s approach to diagnose part defects and check process chan
 
 [Download injection-molding.skill](https://github.com/Dave781/injection-molding/raw/refs/heads/main/injection-molding.skill) · [Read the skill](injection-molding/SKILL.md)
 
+## License
+
+**Noncommercial use is free. Commercial use requires a paid license.**
+
+Use the skill for personal study, hobby projects, or noncommercial research under the [noncommercial license](LICENSE).
+Get a paid license before using it in business operations, paid consulting, or a commercial product or service. This includes internal use.
+
+[Request a commercial license](https://github.com/Dave781/injection-molding/issues/new?title=Commercial%20license%20request). Describe the use in general terms. GitHub issues are public. Keep customer details and process data private.
+
 ## Ask a question
 
 Use `$injection-molding` or ask directly.

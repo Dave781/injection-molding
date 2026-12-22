@@ -1,5 +1,6 @@
 ---
 name: injection-molding
+license: Free for noncommercial use. Commercial use requires a paid license. See LICENSE.
 description: Work as a master molder. Diagnose plastic injection molding defects and recommend the next check. Use for injection moulding, scientific molding, decoupled molding, press transfers, resin selection, and part or mold design. Analyze eDART traces, V/P transfer, shot weights, cavity balance, gate seal, and hold time. Troubleshoot short shots, flash, sinks, splay, warpage, and cracked weld or knit lines.
 ---
 

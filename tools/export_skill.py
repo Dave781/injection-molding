@@ -12,7 +12,7 @@ creator, out = (Path(arg).expanduser().resolve() for arg in sys.argv[1:])
 skill = root / 'injection-molding'
 with tempfile.TemporaryDirectory() as tmp:
     stage = Path(tmp) / skill.name
-    for relative in ('SKILL.md', 'agents/openai.yaml', 'scripts/library.py',
+    for relative in ('LICENSE', 'SKILL.md', 'agents/openai.yaml', 'scripts/library.py',
                      'scripts/molding_math.py', 'scripts/study.py', 'references/defects.md',
                      'references/design.md', 'references/math.md', 'references/process.md',
                      'references/sources.md', 'references/studies.md'):

@@ -8,6 +8,11 @@ SKILL = ROOT / 'injection-molding'
 
 
 class Package(unittest.TestCase):
+    def test_license_matches_repository(self):
+        with ZipFile(ROOT / 'injection-molding.skill') as package:
+            self.assertEqual(package.read('injection-molding/LICENSE'),
+                             (ROOT / 'LICENSE').read_bytes())
+
     def test_package_matches_source(self):
         sources = {
             path.relative_to(ROOT).as_posix(): path
